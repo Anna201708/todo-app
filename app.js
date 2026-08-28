@@ -56,19 +56,12 @@ function getListByStatus(status) {
     return doneList;
 }
 
-function getCountElement(status) {
-    if (status === 'planned') return plannedCount;
-    if (status === 'in-progress') return progressCount;
-    return doneCount;
-}
-
 function startEdit(id) {
     if (editingId !== null) {
         finishEdit();
     }
 
     editingId = id;
-
     let task = tasks.find(t => t.id === id);
     if (!task) return;
 
@@ -79,7 +72,6 @@ function startEdit(id) {
     if (!span) return;
 
     const originalText = span.textContent;
-
     const input = document.createElement('input');
     input.type = 'text';
     input.className = 'edit-input';
@@ -135,7 +127,6 @@ function finishEdit() {
     }
 
     const newText = input.value.trim();
-
     if (newText !== '') {
         const task = tasks.find(t => t.id === id);
         if (task) {
@@ -259,7 +250,6 @@ document.querySelectorAll('.column').forEach(column => {
         if (!taskId) return;
 
         const newStatus = this.dataset.status;
-
         let taskFound = false;
         tasks = tasks.map(task => {
             if (task.id === taskId) {
