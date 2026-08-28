@@ -1,36 +1,57 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Мои задачи</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <div class="container">
-            <div class="header">
-                <h1>📋 Мои задачи</h1>
-                <label class="theme-switch">
-                    <input type="checkbox" id="themeToggle">
-                    <span class="slider"></span>
-                </label>
-            </div>
-            
-            <div class="input-group">
-                <input id="taskInput" type="text" placeholder="Введите задачу...">
-                <button id="addBtn">Добавить</button>
-            </div>
-            
-            <ul id="taskList"></ul>
-            
-            <div class="stats">
-                <div class="stats-left">
-                    <span>Всего: <span id="totalTasks">0</span></span>
-                    <span>Выполнено: <span id="completedTasks">0</span></span>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Канбан-доска</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋Доска задач</h1>
+            <label class="theme-switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="input-group">
+            <input id="taskInput" type="text" placeholder="Введите задачу...">
+            <button id="addBtn">➕ Добавить</button>
+        </div>
+
+        <div class="board">
+            <div class="column" data-status="planned">
+                <div class="column-header">
+                    <span>📋 Запланировано</span>
+                    <span class="count" id="plannedCount">0</span>
                 </div>
-                <button class="clear-all" id="clearAll">🗑️ Очистить все</button>
+                <ul class="task-list" id="plannedList"></ul>
+            </div>
+
+            <div class="column" data-status="in-progress">
+                <div class="column-header">
+                    <span>🔨 В работе</span>
+                    <span class="count" id="progressCount">0</span>
+                </div>
+                <ul class="task-list" id="progressList"></ul>
+            </div>
+
+            <div class="column" data-status="done">
+                <div class="column-header">
+                    <span>✅ Готово</span>
+                    <span class="count" id="doneCount">0</span>
+                </div>
+                <ul class="task-list" id="doneList"></ul>
             </div>
         </div>
-        <script src="app.js"></script>
-    </body>
+
+        <div class="footer">
+            <button class="clear-all" id="clearAll">🗑️ Очистить все задачи</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
 </html>
